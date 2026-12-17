@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topbar from '../../components/Topbar.astro';
+import { ROOM_COLORS } from '../../site/dual-plan-svg.js';
+---
+
+<Base title="자유 외곽 도면 생성 · 실행" description="문 연결과 방 배치를 단계별로 계산하고 완성한 평면을 표시합니다.">
+  <Topbar current="free" />
+  <main class="run">
+    <header class="run-head" data-head>
+      <div data-outline class="run-outline"></div>
+      <div>
+        <p class="eyebrow">자유 외곽 · 단계별 실행</p>
+        <h1 class="run-title">도면 생성 중 <span class="run-status" data-status>진행 중</span></h1>
+        <p class="note" data-summary></p>
+        <p class="run-links"><a data-edit href="#">← 입력 수정</a> · <a data-again href="#">다른 시드로 다시(시드 +1)</a></p>
+      </div>
+    </header>
+    <div class="run-bar" aria-label="지금 시도의 시간"><i data-bar></i><span data-bar-text></span></div>
+    <div class="run-cols">
+      <ol class="run-steps" data-steps></ol>
+      <section class="run-final" aria-label="결과">
+        <h3>결과</h3>
+        <div data-final><p class="note">2단계 도면이 나오면 여기에 보이고, 3단계에서 더 나은 결과가 나올 때마다 바뀝니다.</p></div>
+        <div class="run-legend">{Object.entries(ROOM_COLORS).map(([t, c]) => <span><i style={`background:${c}`}></i>{t}</span>)}</div>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { initRun } from '../../scripts/free-run.js';
+  initRun(document.querySelector('main.run'));
+</script>
+
+<style>
+  .run { max-width: 1280px; margin: 0 auto; padding: 16px 16px 48px; }
+  .run-head { display: flex; gap: 16px; align-items: center; }
+  .run-outline :global(svg) { display: block; color: var(--text-primary); }
+  .run-title { font-size: 1.6rem; margin: 4px 0; }
+  .run-status { font-size: 1rem; font-weight: 600; margin-left: 8px; color: var(--text-secondary); }
+  .run-status.ok { color: var(--good-text); }
+  .run-status.fail { color: var(--critical-text); }
+  .run-links { font-size: 14px; }
+  .run-bar { position: relative; height: 22px; background: var(--surface-3); border-radius: 11px; overflow: hidden; margin: 8px 0 16px; }
+  .run-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--brand-gradient); transition: width 0.25s linear; }
+  .run-bar span { position: relative; display: block; text-align: center; font-size: 12px; line-height: 22px; font-weight: 600; }
+  .run-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .run-cols { grid-template-columns: 1fr; } }
+  .run-steps, .run-steps :global(.run-cards) { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .run-steps :global(.run-attempt h3) { margin: 12px 0 6px; font-size: 1rem; }
+  .run-steps :global(.run-card) { border: 1px solid var(--line); border-left: 4px solid var(--text-muted); border-radius: 8px; padding: 10px 12px; background: var(--surface-1); }
+  .run-steps :global(.run-card.running) { border-left-color: var(--accent); }
+  .run-steps :global(.run-card.ok) { border-left-color: var(--good); }
+  .run-steps :global(.run-card.fail) { border-left-color: var(--critical); }
+  .run-steps :global(.run-card.skip) { border-left-color: var(--line); opacity: 0.7; }
+  .run-steps :global(.run-card-head) { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .run-steps :global(.run-state) { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--surface-3); color: var(--text-secondary); }
+  .run-steps :global(.run-card.running .run-state) { background: var(--accent-soft); color: var(--accent); }
+  .run-steps :global(.run-card.ok .run-state) { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good-text); }
+  .run-steps :global(.run-card.fail .run-state) { background: color-mix(in srgb, var(--critical) 15%, transparent); color: var(--critical-text); }
+  .run-steps :global(.run-time) { margin-left: auto; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .run-steps :global(.run-body p) { margin: 6px 0; font-size: 14px; }
+  .run-steps :global(figure) { margin: 6px 0; }
+  .run-steps :global(figure svg) { max-width: 100%; height: auto; }
+  .run-steps :global(figcaption) { font-size: 12px; color: var(--text-secondary); }
+  .run-steps :global(.run-seeds) { font-size: 13px; padding-left: 1.2em; margin: 4px 0; }
+  .run-steps :global(.run-seeds .ok) { color: var(--good-text); }
+  .run-steps :global(.run-seeds .warn) { color: var(--warning); }
+  .run-steps :global(.run-seeds .fail) { color: var(--critical-text); }
+  .run-steps :global(.run-seeds .skip) { color: var(--text-muted); }
+  .run-final { position: sticky; top: 12px; }
+  .run-final :global(svg) { max-width: 100%; height: auto; }
+  .run-final :global(.run-fin span) { margin-right: 10px; font-size: 14px; }
+  .run-final :global(.run-fin .ok) { color: var(--good-text); }
+  .run-final :global(.run-fin .fail) { color: var(--critical-text); }
+  .run-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 8px; }
+  .run-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--line); }
+</style>

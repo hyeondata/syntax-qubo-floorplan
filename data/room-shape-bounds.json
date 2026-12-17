@@ -1,0 +1,39 @@
+{
+  "bounds": {
+    "거실": {
+      "compactP5": 0.39,
+      "exterior": 0.99
+    },
+    "기타": {
+      "compactP5": 0.95,
+      "shortCells": 5
+    },
+    "다목적공간": {
+      "compactP5": 0.73,
+      "shortCells": 4
+    },
+    "드레스룸": {
+      "compactP5": 0.76,
+      "shortCells": 4
+    },
+    "주방": {
+      "compactP5": 0.73,
+      "shortCells": 7,
+      "exterior": 0.976
+    },
+    "침실": {
+      "compactP5": 0.8,
+      "shortCells": 8,
+      "exterior": 0.994
+    },
+    "현관": {
+      "compactP5": 0.8,
+      "shortCells": 5,
+      "exterior": 0.97
+    },
+    "화장실": {
+      "compactP5": 0.81,
+      "shortCells": 5
+    }
+  }
+}

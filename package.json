@@ -1,0 +1,19 @@
+{
+  "name": "syntax-qubo-floorplan",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 8791",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 8791",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:browser": "node --test --test-concurrency=1 test/browser-*.test.ts",
+    "test:site": "node scripts/check-site.mjs",
+    "build:wasm": "sh scripts/build-wasm.sh"
+  },
+  "dependencies": {
+    "astro": "^7.4.2",
+    "cp-sat-wasm": "^2.2.0"
+  }
+}
