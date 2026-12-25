@@ -1,0 +1,106 @@
+{
+  "areaOnly": [
+    {
+      "band": "<52",
+      "default": "2|1|false|false",
+      "top3": [
+        {
+          "comp": "2|1|false|false"
+        },
+        {
+          "comp": "3|1|false|false"
+        }
+      ]
+    },
+    {
+      "band": "52–66",
+      "default": "3|2|false|false",
+      "top3": [
+        {
+          "comp": "3|2|false|false"
+        },
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "2|2|true|false"
+        }
+      ]
+    },
+    {
+      "band": "66–79",
+      "default": "3|2|false|false",
+      "top3": [
+        {
+          "comp": "3|2|false|false"
+        },
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "3|2|true|true"
+        }
+      ]
+    },
+    {
+      "band": "79–92",
+      "default": "3|2|true|false",
+      "top3": [
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "3|2|true|true"
+        },
+        {
+          "comp": "3|2|false|false"
+        }
+      ]
+    },
+    {
+      "band": "92–108",
+      "default": "3|2|true|false",
+      "top3": [
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "3|2|true|true"
+        },
+        {
+          "comp": "4|2|true|false"
+        }
+      ]
+    },
+    {
+      "band": "108–125",
+      "default": "3|2|true|false",
+      "top3": [
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "4|2|true|false"
+        },
+        {
+          "comp": "3|2|true|true"
+        }
+      ]
+    },
+    {
+      "band": "≥125",
+      "default": "4|2|true|false",
+      "top3": [
+        {
+          "comp": "4|2|true|false"
+        },
+        {
+          "comp": "3|2|true|false"
+        },
+        {
+          "comp": "4|2|true|true"
+        }
+      ]
+    }
+  ]
+}

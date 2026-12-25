@@ -1,0 +1,18 @@
+---
+
+interface Props {
+  current: 'free';
+}
+const { current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<header class="topbar">
+  <a class="brand" href={`${base}free/`}>
+    <img src={`${base}favicon.svg`} alt="" width="28" height="28" />
+    <span>평면 생성 랩</span>
+  </a>
+  <nav class="topnav" aria-label="주요 메뉴">
+    <a href={`${base}free/`} aria-current={current === 'free' ? 'page' : undefined}>자유 외곽</a>
+  </nav>
+</header>

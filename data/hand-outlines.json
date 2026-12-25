@@ -1,0 +1,389 @@
+{
+  "about": "손으로 그린 다각형 12개. 면적에 맞게 크기를 조절한다.",
+  "cases": [
+    {
+      "outline": "hand",
+      "unit": "rect59",
+      "beds": null,
+      "area": 59,
+      "polyArea": 96.0,
+      "south": "down",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "rect84",
+      "beds": null,
+      "area": 84,
+      "polyArea": 96.0,
+      "south": "down",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "rect114",
+      "beds": null,
+      "area": 114,
+      "polyArea": 96.0,
+      "south": "down",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "L59",
+      "beds": null,
+      "area": 59,
+      "polyArea": 96.0,
+      "south": "up",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "L84",
+      "beds": null,
+      "area": 84,
+      "polyArea": 96.0,
+      "south": "right",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "L135",
+      "beds": null,
+      "area": 135,
+      "polyArea": 96.0,
+      "south": "down",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "T74",
+      "beds": null,
+      "area": 74,
+      "polyArea": 110.0,
+      "south": "left",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "T101",
+      "beds": null,
+      "area": 101,
+      "polyArea": 110.0,
+      "south": "right",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "trap74",
+      "beds": null,
+      "area": 74,
+      "polyArea": 76.0,
+      "south": "up",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          9.5,
+          8
+        ],
+        [
+          2.5,
+          8
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "trap95",
+      "beds": null,
+      "area": 95,
+      "polyArea": 76.0,
+      "south": "down",
+      "poly": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          9.5,
+          8
+        ],
+        [
+          2.5,
+          8
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "hex84",
+      "beds": null,
+      "area": 84,
+      "polyArea": 81.0,
+      "south": "down",
+      "poly": [
+        [
+          3,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          4.5
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          4.5
+        ]
+      ]
+    },
+    {
+      "outline": "hand",
+      "unit": "hex114",
+      "beds": null,
+      "area": 114,
+      "polyArea": 81.0,
+      "south": "left",
+      "poly": [
+        [
+          3,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          4.5
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          4.5
+        ]
+      ]
+    }
+  ]
+}

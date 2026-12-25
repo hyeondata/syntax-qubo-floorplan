@@ -1,0 +1,65 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - run: npm ci
+      - run: rustup toolchain install 1.100.1 --profile minimal --target wasm32-unknown-unknown --no-self-update
+      - run: cargo test --workspace --locked
+      - run: cargo install wasm-bindgen-cli --version 0.2.100 --locked
+      - run: npm run build:wasm
+      - name: Compare rebuilt modules with the committed bytes
+        shell: bash
+        run: |
+          for file in public/sa1/sa1_bg.wasm public/sa3/sa3_bg.wasm public/sa3/sa3_ml_bg.wasm; do
+            test -s "$file"
+            git show "HEAD:$file" > "$RUNNER_TEMP/committed.wasm"
+            if cmp -s "$RUNNER_TEMP/committed.wasm" "$file"; then
+              echo "$file matches the commit"
+            else
+              echo "::notice file=$file::Bytes differ. The site will use the rebuilt module."
+            fi
+          done
+      - run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - name: Verify the site contains the rebuilt modules
+        shell: bash
+        run: |
+          for file in sa1/sa1_bg.wasm sa3/sa3_bg.wasm sa3/sa3_ml_bg.wasm; do
+            cmp "public/$file" "dist/$file"
+          done
+      - run: npm test
+      - run: npm run test:browser
+      - name: Deploy static assets
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.176.0'
+          command: deploy
+          quiet: true

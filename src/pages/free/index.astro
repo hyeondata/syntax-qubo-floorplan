@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topbar from '../../components/Topbar.astro';
+---
+
+<Base title="자유 외곽 도면 생성" description="직접 그린 외곽과 면적을 바탕으로 방과 문을 배치합니다.">
+  <Topbar current="free" />
+  <section class="hero hero-compact">
+    <p class="eyebrow">자유 외곽 · 브라우저에서 계산</p>
+    <h1>외곽을 그리면 <span class="gradient-text">그 안에 평면을 만듭니다</span></h1>
+    <p class="lede">외곽을 그리거나 꼭짓점 좌표(m)를 입력하고, 실내 면적과 남쪽 방향을 정해 주세요. 면적에 맞는 실 구성을 고른 다음, 어느 방끼리 문으로 이을지 정하고 외곽 안에 방을 배치합니다.</p>
+  </section>
+  <main class="free">
+    <div class="free-cols">
+      <section class="free-panel" aria-label="외곽 입력">
+        <div class="free-panel-head"><h2><span class="free-num">1</span>외곽</h2><span class="chip" data-shape-info>외곽을 그려 주세요</span></div>
+        <div class="free-tools">
+          <div class="seg" role="group" aria-label="예시 모양">
+            <button type="button" data-preset="rect">직사각형</button>
+            <button type="button" data-preset="L">ㄱ자</button>
+            <button type="button" data-preset="T">돌출형</button>
+          </div>
+          <button type="button" class="button-ghost" data-undo>되돌리기</button>
+          <button type="button" class="button-ghost" data-clear>지우기</button>
+          <label class="toggle"><input type="checkbox" data-ortho checked /> 수평·수직으로만 그리기</label>
+        </div>
+        <svg class="free-canvas" data-canvas viewBox="-1 -1 22 17" role="img" aria-label="외곽 그리기 판(한 칸 1 m)"></svg>
+        <p class="note">판을 눌러 꼭짓점을 찍고, 빨간 첫 점을 다시 누르면 외곽이 닫힙니다. 한 칸은 1 m이고 점은 0.5 m 간격으로 찍힙니다. 그린 외곽에서는 모양만 씁니다. 크기는 실내 면적에 1.141을 곱해 벽까지 포함한 넓이로 다시 맞춥니다.</p>
+        <details class="free-coords-box" open>
+          <summary>좌표로 입력하기</summary>
+          <label class="free-field">
+            <span class="free-label">꼭짓점 좌표(m) · 한 줄에 "x, y"</span>
+            <textarea data-coords rows="7" spellcheck="false" placeholder={'예) ㄱ자 외곽\n0, 0\n12, 0\n12, 6\n8, 6\n8, 9\n0, 9'}></textarea>
+          </label>
+          <p class="note">외곽을 따라 한 방향으로 꼭짓점을 차례로 적어 주세요. 첫 점을 마지막에 다시 적을 필요는 없습니다. x는 오른쪽으로, y는 아래쪽으로 갈수록 커집니다. 점을 4개 이상 적으면 위 판에 바로 나타납니다.</p>
+          <button type="button" class="button-ghost small" data-coords-example>ㄱ자 예시 넣기</button>
+        </details>
+      </section>
+
+      <section class="free-panel free-side" aria-label="조건">
+        <div class="free-panel-head"><h2><span class="free-num">2</span>조건</h2></div>
+
+        <div class="free-field">
+          <label class="free-label" for="free-area">추정 실내 면적</label>
+          <div class="free-row">
+            <div class="free-input"><input id="free-area" type="number" data-area value="84" min="40" max="160" step="1" /><span>㎡</span></div>
+            <input class="free-range" type="range" data-area-range min="40" max="160" step="1" value="84" aria-label="추정 실내 면적 슬라이더" />
+          </div>
+          <p class="free-hint">거실, 침실, 주방 같은 실의 면적을 더한 값입니다. 벽과 발코니, 실외기실은 넣지 않습니다. 재는 방법이 달라 분양 자료의 전용면적과는 차이가 납니다.</p>
+          <p class="free-hint" data-area-info></p>
+        </div>
+
+        <div class="free-field">
+          <span class="free-label">남쪽 방향</span>
+          <input type="hidden" data-south value="down" />
+          <div class="seg free-seg-full" role="group" aria-label="남쪽 방향">
+            <button type="button" data-south-btn="down">↓ 아래</button>
+            <button type="button" data-south-btn="up">↑ 위</button>
+            <button type="button" data-south-btn="left">← 왼쪽</button>
+            <button type="button" data-south-btn="right">→ 오른쪽</button>
+          </div>
+          <p class="free-hint">그림판에서 어느 쪽이 남쪽인지 골라 주세요. 결과 도면은 그린 방향 그대로 보여 줍니다.</p>
+        </div>
+
+        <div class="free-field">
+          <label class="free-label" for="free-method">2·3단계 배치 방식</label>
+          <select id="free-method" data-method>
+            <option value="ml" selected>기본 · 최대우도 배치(M0)</option>
+            <option value="base">비교용 · 직교 쌍대 배치</option>
+          </select>
+          <p class="free-hint">문 연결은 두 방식 모두 같은 방법(S-A)으로 정합니다.</p>
+        </div>
+
+        <div class="free-field">
+          <label class="free-label" for="free-seed">시드</label>
+          <div class="free-row">
+            <div class="free-input free-input-sm"><input id="free-seed" type="number" data-seed value="1" min="1" max="999" /></div>
+            <p class="free-hint">숫자를 바꾸면 다른 도면이 나옵니다. 같은 숫자라도 컴퓨터 속도와 시간 상한에 따라 결과가 달라질 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="free-field">
+          <span class="free-label">한 번 시도할 때의 시간 상한 <b data-time-sum>4분</b></span>
+          <div class="seg free-seg-full" role="group" aria-label="시도당 시간 상한">
+            <button type="button" data-time-preset="60">1분</button>
+            <button type="button" data-time-preset="120">2분</button>
+            <button type="button" data-time-preset="240">4분</button>
+            <button type="button" data-time-preset="360">6분</button>
+          </div>
+          <div class="free-split" data-split aria-label="첫 시도 시간 배분">
+            <i class="s2" data-split-s2></i><i class="s3" data-split-s3></i>
+          </div>
+          <p class="free-hint" data-time-plan></p>
+          <details class="free-time">
+            <summary>직접 정하기</summary>
+            <div class="free-grid">
+              <label class="free-field"><span class="free-label">한 번 시도할 시간</span><div class="free-input"><input type="number" data-total value="240" min="30" max="1800" step="10" /><span>초</span></div></label>
+              <label class="free-field"><span class="free-label">2단계에 쓸 비율</span><div class="free-input"><input type="number" data-f2 value="45" min="5" max="95" step="5" /><span>%</span></div></label>
+            </div>
+            <p class="note">이 시간을 2단계와 3단계가 나눠 씁니다. 2단계가 일찍 끝나면 남은 시간은 3단계로 넘어갑니다. 점검을 통과한 도면이 없고 대신 쓸 실 구성이 있으면 같은 시간으로 한 번 더 시도합니다. 1단계에 걸린 시간도 이 상한에서 뺍니다.</p>
+          </details>
+        </div>
+
+        <button type="button" class="button-primary free-run" data-run disabled>도면 생성 →</button>
+        <p class="free-hint free-why" data-msg></p>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { initFree } from '../../scripts/free-outline.js';
+  initFree(document.querySelector('main.free'));
+</script>
+
+<style>
+  #free-method { width: 100%; padding: 0.65rem; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+  .free { max-width: 1240px; margin: 0 auto; padding: 0 16px 48px; }
+  .free-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .free-cols { grid-template-columns: 1fr; } }
+  .free-panel { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .free-side { position: sticky; top: 72px; display: grid; gap: 18px; }
+  .free-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .free-panel-head h2 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .free-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-gradient); color: #fff; font-size: 13px; }
+  .free-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .free-canvas { width: 100%; aspect-ratio: 22 / 17; background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--line); border-radius: 10px; cursor: crosshair; touch-action: none; }
+  .free-coords-box { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .free-coords-box summary, .free-time summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-secondary); }
+  .free-field { display: grid; gap: 6px; }
+  .free-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .free-label b { color: var(--text-primary); margin-left: 4px; }
+  .free-hint { margin: 0; font-size: 13px; color: var(--text-muted); }
+  .free-hint b { color: var(--text-primary); font-weight: 600; }
+  .free-why:not(:empty) { color: var(--critical-text); }
+  .free-row { display: flex; gap: 12px; align-items: center; }
+  .free-input { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; height: 40px; }
+  .free-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .free-input input { width: 5.5em; border: 0; background: transparent; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; outline: none; }
+  .free-input span { color: var(--text-muted); font-size: 14px; }
+  .free-input-sm input { width: 4em; }
+  .free-range { flex: 1; accent-color: var(--accent); }
+  .free-field textarea { width: 100%; box-sizing: border-box; background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+  .free-field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .free-seg-full { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .free-seg-full button { white-space: nowrap; }
+  .free-split { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-3); }
+  .free-split i { display: block; height: 100%; transition: width 0.2s; }
+  .free-split .s2 { background: var(--series-1); }
+  .free-split .s3 { background: var(--series-3); }
+  .free-hint :global(.k) { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: 0; }
+  .free-hint :global(.k:first-child) { margin-left: 0; }
+  .free-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 6px; }
+  .free-grid .free-input input { width: 100%; }
+  .free-run { width: 100%; border: 0; font-size: 16px; padding: 12px; cursor: pointer; }
+  .free-run:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.4); }
+</style>
