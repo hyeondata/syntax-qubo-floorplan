@@ -1,3 +1,16 @@
+Scope of this licence
+
+The MIT License below applies to the source code in this repository and to
+data/hand-outlines.json. It does not apply to the other files under data/ or
+to copies of their contents in built files. Those files are aggregate
+statistics computed from the AI Hub "Architectural Drawing Data" (건축 도면
+데이터, dataset 71465), an outcome of a project of the Ministry of Science and
+ICT and the National Information Society Agency (NIA) of the Republic of Korea.
+Their use is subject to the AI Hub terms of use (https://www.aihub.or.kr). No
+original or reprocessed AI Hub data are included.
+
+--------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 hyeondata
